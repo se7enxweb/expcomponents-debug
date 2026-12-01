@@ -50,6 +50,17 @@ class ezcDebugHtmlFormatter implements ezcDebugOutputFormatter
     }
 
     /**
+     * Returns $value as HTML text, quotes included.
+     *
+     * @param mixed $value
+     * @return string
+     */
+    private static function escape( $value )
+    {
+        return htmlspecialchars( (string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+    }
+
+    /**
      * Sets the output $color of debug messages of the verbosity $verbosity.
      *
      * $color must be specified in a CSS color value.
@@ -97,15 +108,19 @@ class ezcDebugHtmlFormatter implements ezcDebugOutputFormatter
         {
             $color = isset( $this->verbosityColors[$w->verbosity]) ? $this->verbosityColors[$w->verbosity] : "";
             $date = date( 'Y-m-d H:i:s O', $w->datetime );
+            $verbosity = self::escape( $w->verbosity );
+            $source = self::escape( $w->source );
+            $category = self::escape( $w->category );
+            $message = self::escape( $w->message );
             $str .= <<<ENDT
 <tr class='debugheader'>
     <td class='source'>
-        <span class='verbosity{$w->verbosity}'>{$w->verbosity}: {$w->source}::{$w->category}</span>
+        <span class='verbosity{$verbosity}'>{$verbosity}: {$source}::{$category}</span>
     </td>
     <td class='date'>{$date}</td>
 </tr>
 <tr class='debugbody'>
-    <td colspan='2'>{$w->message}</td>
+    <td colspan='2'>{$message}</td>
 </tr>
 ENDT;
             if ( isset( $w->stackTrace ) )
@@ -149,11 +164,11 @@ ENDT;
 EOT;
         foreach ( $stackTrace as $index => $element )
         {
-            $function = ( isset( $element['class'] ) ? "{$element['class']}::" : '' )
-                . $element['function'] . '('
-                . implode( ', ', $element['params'] )
+            $function = ( isset( $element['class'] ) ? self::escape( $element['class'] ) . '::' : '' )
+                . self::escape( $element['function'] ) . '('
+                . implode( ', ', array_map( array( __CLASS__, 'escape' ), $element['params'] ) )
                 . ')';
-            $location = "{$element['file']}:{$element['line']}";
+            $location = self::escape( $element['file'] ) . ':' . self::escape( $element['line'] );
             $res .= <<<EOT
 <tr>
     <td class='stacktraceno'>
@@ -198,9 +213,10 @@ ENDT;
 
             foreach ( $groups as $groupName => $group )
             {
+                $escapedGroupName = self::escape( $groupName );
                 $str .= <<<ENDT
     <tr class='group-header'>
-        <th colspan='5'>{$groupName}</th>
+        <th colspan='5'>{$escapedGroupName}</th>
     </tr>
 
 ENDT;
@@ -211,9 +227,10 @@ ENDT;
                     $elapsedTime = sprintf( '%.5f', $element->elapsedTime );
                     $percent = sprintf( '%.2f', (100 * ($element->elapsedTime / $group->elapsedTime ) ) );
                     $average = sprintf( '%.5f', ( $element->elapsedTime / $element->count ) );
+                    $escapedName = self::escape( $name );
                     $str .= <<<ENDT
     <tr class='group'>
-        <td class='tp-name'>{$name}</td>
+        <td class='tp-name'>{$escapedName}</td>
         <td class='tp-elapsed'>{$elapsedTime}</td>
         <td class='tp-percent'>{$percent} %</td>
         <td class='tp-count'>{$element->count}</td>
@@ -226,9 +243,10 @@ ENDT;
                        $elapsedTime = sprintf( '%.5f', $switch->time - $element->startTime );
                        $percent = sprintf( '%.2f', ( 100 * ( $elapsedTime / $group->elapsedTime ) ) );
 
+                       $escapedSwitchName = self::escape( $switch->name );
                        $str .= <<<ENDT
     <tr class='switch'>
-        <td class='tp-name'>{$switch->name}</td>
+        <td class='tp-name'>{$escapedSwitchName}</td>
         <td class='tp-elapsed'>{$elapsedTime}</td>
         <td class='tp-percent'>{$percent} %</td>
         <td class='tp-empty'>-</td>

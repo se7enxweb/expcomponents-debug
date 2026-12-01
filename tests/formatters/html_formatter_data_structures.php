@@ -161,6 +161,54 @@ class HtmlReporterDataStructures
         return $time;
     }
 
+    public function getLogStructureWithMarkup()
+    {
+        $rawTrace = array(
+            array(
+                'file' => 'a<b.php',
+                'line' => 7,
+                'function' => 'show',
+                'args' => array( '<b>x</b>' ),
+            ),
+        );
+        $stacktrace = new ezcDebugPhpStacktraceIterator(
+            $rawTrace,
+            0,
+            new ezcDebugOptions()
+        );
+
+        $log1 = new ezcDebugStructure();
+        $log1->message = "<script>alert(1)</script>";
+        $log1->source = "a&b";
+        $log1->category = 'c"d';
+        $log1->verbosity = 1;
+        $log1->datetime = 1201870191;
+        $log1->stackTrace = $stacktrace;
+
+        return array( $log1 );
+    }
+
+    public function getTimeStructureWithMarkup()
+    {
+        $switch = new ezcDebugStructure();
+        $switch->name = '<u>s</u>';
+        $switch->time = 1201870820.6353;
+
+        $timer = ezcDebugTimerStruct::__set_state( array(
+            'name' => '<i>t</i>',
+            'source' => NULL,
+            'group' => 'g&h',
+            'switchTime' => array( $switch ),
+            'startTime' => 1201870820.6352,
+            'stopTime' => 1201870820.6355,
+            'elapsedTime' => 0.0003,
+            'startNumber' => 0,
+            'stopNumber' => 1,
+        ) );
+
+        return array( $timer );
+    }
+
     public function getLogStructureWithPhpStacktrace()
     {
         $rawTrace = require 'input/stacktrace_php.php';

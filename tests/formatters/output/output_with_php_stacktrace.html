@@ -8,7 +8,7 @@
 <tr class='debugbody'>
     <td colspan='2'>SELECT contentobject_id, login, email, password_hash, password_hash_type
  FROM ezuser
- WHERE contentobject_id='10'</td>
+ WHERE contentobject_id=&#039;10&#039;</td>
 </tr><tr class='debugstacktrace'><td colspan='2'><table class='stacktrace'>
 <tr>
     <th class='stacktraceno'>
@@ -35,7 +35,7 @@
         1
     </td>
     <td class='stacktracefunction'>
-        DebugTestFormatterClass::fooBaz(23, array (0 => 23, 1 => NULL, 2 => 1, 3 => 2, 4 => array (0 => 'a', 1 => 'b', 2 => TRUE, 3 => class DebugTestFormatterContainerClass {  }), 5 => array (0 => 23.42, 1 => FALSE, 2 => NULL, 3 => 'test', 4 => array (0 => 'deep', 1 => 'deeper', 2 => 'deepest'))))
+        DebugTestFormatterClass::fooBaz(23, array (0 =&gt; 23, 1 =&gt; NULL, 2 =&gt; 1, 3 =&gt; 2, 4 =&gt; array (0 =&gt; &#039;a&#039;, 1 =&gt; &#039;b&#039;, 2 =&gt; TRUE, 3 =&gt; class DebugTestFormatterContainerClass {  }), 5 =&gt; array (0 =&gt; 23.42, 1 =&gt; FALSE, 2 =&gt; NULL, 3 =&gt; &#039;test&#039;, 4 =&gt; array (0 =&gt; &#039;deep&#039;, 1 =&gt; &#039;deeper&#039;, 2 =&gt; &#039;deepest&#039;))))
     </td>
     <td class='stacktracelocation'>
         /home/dotxp/dev/PHP/actual/ezcomponents/trunk/backtrace.php:33
@@ -55,7 +55,7 @@
         3
     </td>
     <td class='stacktracefunction'>
-        testDebugFormatter('test')
+        testDebugFormatter(&#039;test&#039;)
     </td>
     <td class='stacktracelocation'>
         /home/dotxp/dev/PHP/actual/ezcomponents/trunk/backtrace.php:72
@@ -71,7 +71,7 @@
     <td colspan='2'>SELECT DISTINCT ezdiscountrule.id
  FROM ezdiscountrule,
  ezuser_discountrule
- WHERE ezuser_discountrule.contentobject_id = '10' AND
+ WHERE ezuser_discountrule.contentobject_id = &#039;10&#039; AND
 ezuser_discountrule.discountrule_id = ezdiscountrule.id</td>
 </tr><tr class='debugstacktrace'><td colspan='2'><table class='stacktrace'>
 <tr>
@@ -99,7 +99,7 @@ ezuser_discountrule.discountrule_id = ezdiscountrule.id</td>
         1
     </td>
     <td class='stacktracefunction'>
-        DebugTestFormatterClass::fooBaz(23, array (0 => 23, 1 => NULL, 2 => 1, 3 => 2, 4 => array (0 => 'a', 1 => 'b', 2 => TRUE, 3 => class DebugTestFormatterContainerClass {  }), 5 => array (0 => 23.42, 1 => FALSE, 2 => NULL, 3 => 'test', 4 => array (0 => 'deep', 1 => 'deeper', 2 => 'deepest'))))
+        DebugTestFormatterClass::fooBaz(23, array (0 =&gt; 23, 1 =&gt; NULL, 2 =&gt; 1, 3 =&gt; 2, 4 =&gt; array (0 =&gt; &#039;a&#039;, 1 =&gt; &#039;b&#039;, 2 =&gt; TRUE, 3 =&gt; class DebugTestFormatterContainerClass {  }), 5 =&gt; array (0 =&gt; 23.42, 1 =&gt; FALSE, 2 =&gt; NULL, 3 =&gt; &#039;test&#039;, 4 =&gt; array (0 =&gt; &#039;deep&#039;, 1 =&gt; &#039;deeper&#039;, 2 =&gt; &#039;deepest&#039;))))
     </td>
     <td class='stacktracelocation'>
         /home/dotxp/dev/PHP/actual/ezcomponents/trunk/backtrace.php:33
@@ -119,7 +119,7 @@ ezuser_discountrule.discountrule_id = ezdiscountrule.id</td>
         3
     </td>
     <td class='stacktracefunction'>
-        testDebugFormatter('test')
+        testDebugFormatter(&#039;test&#039;)
     </td>
     <td class='stacktracelocation'>
         /home/dotxp/dev/PHP/actual/ezcomponents/trunk/backtrace.php:72

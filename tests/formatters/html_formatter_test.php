@@ -76,6 +76,39 @@ class ezcDebugHtmlFormatterTest extends ezcTestCase
         $this->assertEquals( $expected, $out );
     }
 
+    public function testHtmlEscapesValues()
+    {
+        $html = new ezcDebugHtmlFormatter();
+
+        $struct = new HtmlReporterDataStructures();
+
+        $out = $html->generateOutput(
+            $struct->getLogStructureWithMarkup(),
+            $struct->getTimeStructureWithMarkup()
+        );
+
+        foreach ( array(
+            '&lt;script&gt;alert(1)&lt;/script&gt;',
+            'a&amp;b',
+            'c&quot;d',
+            '&lt;b&gt;x&lt;/b&gt;',
+            'a&lt;b.php',
+            '&lt;i&gt;t&lt;/i&gt;',
+            'g&amp;h',
+            '&lt;u&gt;s&lt;/u&gt;',
+            "<table class='log'>",
+            "<td class='source'>",
+        ) as $expected )
+        {
+            $this->assertStringContainsString( $expected, $out );
+        }
+
+        foreach ( array( '<script', '<b>', '<i>', '<u>' ) as $unexpected )
+        {
+            $this->assertStringNotContainsString( $unexpected, $out );
+        }
+    }
+
     public function testSetVerbosityColor()
     {
         $html = new ezcDebugHtmlFormatter();
