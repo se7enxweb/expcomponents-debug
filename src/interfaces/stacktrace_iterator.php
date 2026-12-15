@@ -65,7 +65,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * @param ezcDebugOptions $options
      * @return void
      */
-    public final function __construct( $stackTrace, $removeElements = 2, ezcDebugOptions $options )
+    public final function __construct( $stackTrace, $removeElements, ezcDebugOptions $options )
     {
         $this->options    = $options;
         $this->stackTrace = $this->prepare( $stackTrace, $removeElements );
@@ -128,6 +128,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      *
      * @return mixed
      */
+    #[ReturnTypeWillChange]
     public final function current()
     {
         return $this->unifyStackElement(
@@ -142,6 +143,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      *
      * @return mixed
      */
+    #[ReturnTypeWillChange]
     public final function key()
     {
         return key( $this->stackTrace );
@@ -154,6 +156,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * 
      * @return mixed
      */
+    #[ReturnTypeWillChange]
     public final function next()
     {
         return next( $this->stackTrace );
@@ -166,6 +169,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * 
      * @return mixed
      */
+    #[ReturnTypeWillChange]
     public final function rewind()
     {
         return reset( $this->stackTrace );
@@ -178,6 +182,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * 
      * @return bool
      */
+    #[ReturnTypeWillChange]
     public final function valid()
     {
         return ( current( $this->stackTrace ) !== false );
@@ -191,6 +196,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * @param mixed $offset 
      * @return bool
      */
+    #[ReturnTypeWillChange]
     public final function offsetExists( $offset )
     {
         return array_key_exists( $offset, $this->stackTrace );
@@ -204,6 +210,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * @param mixed $offset 
      * @return mixed
      */
+    #[ReturnTypeWillChange]
     public final function offsetGet( $offset )
     {
         if ( !$this->offsetExists( $offset ) )
@@ -227,6 +234,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * @param mixed $value 
      * @return void
      */
+    #[ReturnTypeWillChange]
     public final function offsetSet( $offset, $value )
     {
         throw new ezcDebugOperationNotPermittedException(
@@ -243,6 +251,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * @param mixed $offset 
      * @return void
      */
+    #[ReturnTypeWillChange]
     public final function offsetUnset( $offset )
     {
         throw new ezcDebugOperationNotPermittedException(
@@ -257,6 +266,7 @@ abstract class ezcDebugStacktraceIterator implements Iterator, ArrayAccess, Coun
      * 
      * @return int
      */
+    #[ReturnTypeWillChange]
     public final function count()
     {
         return count( $this->stackTrace );
